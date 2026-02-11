@@ -1,0 +1,220 @@
+.wanted-body {
+    display: block;
+    padding: 0;
+}
+
+.mini-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-btn {
+    padding: 10px 20px;
+    background: rgba(139, 0, 0, 0.2);
+    border: 1px solid var(--primary-red);
+    border-radius: 6px;
+    color: var(--text-light);
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: var(--primary-red);
+}
+
+.header-logo {
+    width: 35px;
+    height: 35px;
+}
+
+.header-logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+.wanted-profile {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.profile-container {
+    background: rgba(15, 15, 15, 0.9);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.profile-header {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(74, 0, 0, 0.2));
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    border-bottom: 2px solid var(--primary-red);
+}
+
+.wanted-stamp {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background: var(--primary-red);
+    color: white;
+    font-weight: 900;
+    font-size: 1.2rem;
+    transform: rotate(15deg);
+    border: 3px solid white;
+    box-shadow: 0 5px 20px rgba(139, 0, 0, 0.5);
+}
+
+.profile-header h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.danger-indicator {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.profile-main {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    padding: 40px;
+}
+
+.profile-image {
+    position: relative;
+}
+
+.image-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, rgba(20, 20, 20, 1), rgba(40, 0, 0, 0.5));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+}
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-row {
+    display: flex;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.detail-label {
+    font-weight: 700;
+    color: var(--text-gray);
+    min-width: 120px;
+}
+
+.detail-value {
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.detail-value.reward {
+    color: #FFD700;
+    font-size: 1.2rem;
+}
+
+.additional-info {
+    padding: 30px 40px;
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid var(--border-color);
+}
+
+.additional-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.additional-info p {
+    line-height: 1.8;
+    color: var(--text-gray);
+}
+
+.profile-actions {
+    padding: 30px 40px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    flex: 1;
+    min-width: 150px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, #0066cc, #004499);
+    color: white;
+}
+
+.action-btn.secondary {
+    background: rgba(100, 100, 100, 0.5);
+    color: white;
+}
+
+.action-btn.danger {
+    background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+    color: white;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.warning-box {
+    margin: 20px 40px 40px;
+    padding: 20px;
+    background: rgba(255, 165, 0, 0.1);
+    border: 2px solid orange;
+    border-radius: 8px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .profile-main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 30px 20px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+}

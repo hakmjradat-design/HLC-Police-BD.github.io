@@ -1,0 +1,73 @@
+/* Government Seal Styles */
+.government-seal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.seal-icon {
+    width: 35px;
+    height: 35px;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.3));
+}
+
+.seal-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.seal-text-main {
+    font-size: 0.75rem;
+    color: #FFD700;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.seal-text-sub {
+    font-size: 0.65rem;
+    color: rgba(255, 215, 0, 0.7);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* Seal in header */
+.header-seal {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+}
+
+/* Seal in login footer */
+.login-seal {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .government-seal {
+        padding: 6px 10px;
+        gap: 6px;
+    }
+
+    .seal-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .seal-text-main {
+        font-size: 0.65rem;
+    }
+
+    .seal-text-sub {
+        font-size: 0.55rem;
+    }
+}

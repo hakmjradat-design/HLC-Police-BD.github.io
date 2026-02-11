@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - نظام المحققين</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="empty-state.css">
+    <link rel="stylesheet" href="seal.css">
+    <link rel="stylesheet" href="notifications.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-body">
+    <div class="background-grid"></div>
+    <div class="background-lines"></div>
+
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="mini-logo">
+                    <img src="logo-gov.png" alt="LSPD Logo" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="header-text">
+                    <h1>LSPD SYSTEM</h1>
+                    <span class="header-subtitle">Los Santos Police Department</span>
+                </div>
+            </div>
+
+
+
+            <div class="user-section">
+                <div class="government-seal" style="margin-left: 15px; padding: 5px 10px;">
+                    <img src="logo-gov.png" alt="LSPD Seal" style="width: 28px; height: 28px;">
+                    <div class="seal-text">
+                        <span class="seal-text-main" style="font-size: 0.65rem;">التحقيقات</span>
+                    </div>
+                </div>
+                <span class="user-id" id="userCode"></span>
+                <button class="logout-btn" onclick="logout()">تسجيل خروج</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="logo-gov.png" alt="LSPD" class="sidebar-logo">
+            <h2>LSPD</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#investigators" class="nav-item active" onclick="showSection('investigators'); return false;">
+                <span class="nav-icon">👮</span>
+                <span class="nav-text">المحققين</span>
+            </a>
+            <a href="#cases" class="nav-item" onclick="showSection('cases'); return false;">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">القضايا</span>
+            </a>
+            <a href="#wanted" class="nav-item" onclick="showSection('wanted'); return false;">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-text">المطلوبين</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info-sidebar">
+                <span class="user-badge">👤</span>
+                <span class="user-code-sidebar" id="sidebarUserCode"></span>
+            </div>
+            <button class="logout-btn-sidebar" onclick="logout()">خروج</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content-area">
+        <!-- Investigators Section -->
+        <section id="investigators-section" class="content-section active">
+            <div class="content-header">
+                <h1>جدول المحققين</h1>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInvestigators" placeholder="🔍 بحث عن محقق..." onkeyup="searchInvestigators()">
+                    </div>
+                    <button class="add-btn" onclick="openAddInvestigatorModal()">+ إضافة محقق</button>
+                </div>
+            </div>
+
+            <div class="stats-mini">
+                <div class="stat-mini-card">
+                    <span class="stat-mini-icon">👮</span>
+                    <div class="stat-mini-info">
+                        <span class="stat-mini-value" id="totalInvestigators">0</span>
+                        <span class="stat-mini-label">إجمالي المحققين</span>
+                    </div>
+                </div>
+                <div class="stat-mini-card">
+                    <span class="stat-mini-icon">✅</span>
+                    <div class="stat-mini-info">
+                        <span class="stat-mini-value" id="activeInvestigators">0</span>
+                        <span class="stat-mini-label">محققين نشطين</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>الكود</th>
+                            <th>الاسم</th>
+                            <th>الرتبة</th>
+                            <th>القسم</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="investigators-table">
+                        <tr>
+                            <td>BD304</td>
+                            <td>أحمد محمد</td>
+                            <td>محقق أول</td>
+                            <td>الجرائم الكبرى</td>
+                            <td><span class="status-badge active">نشط</span></td>
+                            <td>
+                                <button class="action-btn edit" onclick="editInvestigator(0)">تعديل</button>
+                                <button class="action-btn delete" onclick="deleteInvestigator(0)">حذف</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Cases Section -->
+        <section id="cases-section" class="content-section">
+            <div class="content-header">
+                <h1>القضايا</h1>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchCases" placeholder="🔍 بحث عن قضية..." onkeyup="searchCases()">
+                    </div>
+                    <button class="add-btn" onclick="openAddCaseModal()">+ إضافة قضية</button>
+                </div>
+            </div>
+
+            <div class="stats-mini">
+                <div class="stat-mini-card">
+                    <span class="stat-mini-icon">📋</span>
+                    <div class="stat-mini-info">
+                        <span class="stat-mini-value" id="totalCases">0</span>
+                        <span class="stat-mini-label">إجمالي القضايا</span>
+                    </div>
+                </div>
+                <div class="stat-mini-card">
+                    <span class="stat-mini-icon">🔍</span>
+                    <div class="stat-mini-info">
+                        <span class="stat-mini-value" id="activeCases">0</span>
+                        <span class="stat-mini-label">قيد التحقيق</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>رقم القضية</th>
+                            <th>النوع</th>
+                            <th>التاريخ</th>
+                            <th>المحقق المسؤول</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cases-table">
+                        <tr>
+                            <td>#2024-001</td>
+                            <td>سرقة</td>
+                            <td>2024-02-10</td>
+                            <td>BD304</td>
+                            <td><span class="status-badge active">قيد التحقيق</span></td>
+                            <td>
+                                <button class="action-btn view" onclick="viewCase(0)">عرض</button>
+                                <button class="action-btn edit" onclick="editCase(0)">تعديل</button>
+                                <button class="action-btn delete" onclick="deleteCase(0)">حذف</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Wanted Section -->
+        <section id="wanted-section" class="content-section">
+            <div class="content-header">
+                <h1>المطلوبين</h1>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchWanted" placeholder="🔍 بحث عن مطلوب..." onkeyup="searchWanted()">
+                    </div>
+                    <select id="filterDanger" onchange="filterWantedByDanger()" class="filter-select">
+                        <option value="all">جميع المستويات</option>
+                        <option value="high">عالي الخطورة</option>
+                        <option value="medium">متوسط الخطورة</option>
+                        <option value="low">منخفض الخطورة</option>
+                    </select>
+                    <button class="add-btn" onclick="openAddWantedModal()">+ إضافة مطلوب</button>
+                </div>
+            </div>
+
+            <div class="stats-mini">
+                <div class="stat-mini-card">
+                    <span class="stat-mini-icon">🎯</span>
+                    <div class="stat-mini-info">
+                        <span class="stat-mini-value" id="totalWanted">0</span>
+                        <span class="stat-mini-label">إجمالي المطلوبين</span>
+                    </div>
+                </div>
+                <div class="stat-mini-card danger">
+                    <span class="stat-mini-icon">⚠️</span>
+                    <div class="stat-mini-info">
+                        <span class="stat-mini-value" id="highDangerWanted">0</span>
+                        <span class="stat-mini-label">عالي الخطورة</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>الاسم</th>
+                            <th>التهمة</th>
+                            <th>الوصف</th>
+                            <th>مستوى الخطورة</th>
+                            <th>آخر ظهور</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wanted-table">
+                        <tr>
+                            <td>
+                                <div class="avatar">👤</div>
+                            </td>
+                            <td>محمد علي</td>
+                            <td>سرقة مسلحة</td>
+                            <td><span class="description-preview">لا يوجد وصف</span></td>
+                            <td><span class="danger-level high">عالي</span></td>
+                            <td>وسط المدينة</td>
+                            <td>
+                                <button class="action-btn view" onclick="viewWanted(0)">عرض</button>
+                                <button class="action-btn edit" onclick="editWanted(0)">تعديل</button>
+                                <button class="action-btn delete" onclick="deleteWanted(0)">حذف</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Forms -->
+    <!-- Investigator Modal -->
+    <div id="investigatorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="investigatorModalTitle">إضافة محقق</h2>
+                <button class="close-modal" onclick="closeModal('investigatorModal')">&times;</button>
+            </div>
+            <form id="investigatorForm" onsubmit="saveInvestigator(event)">
+                <input type="hidden" id="investigatorId">
+                <div class="form-group">
+                    <label>الكود</label>
+                    <input type="text" id="investigatorCode" required>
+                </div>
+                <div class="form-group">
+                    <label>الاسم</label>
+                    <input type="text" id="investigatorName" required>
+                </div>
+                <div class="form-group">
+                    <label>الرتبة</label>
+                    <input type="text" id="investigatorRank" required>
+                </div>
+                <div class="form-group">
+                    <label>القسم</label>
+                    <input type="text" id="investigatorDepartment" required>
+                </div>
+                <div class="form-group">
+                    <label>الحالة</label>
+                    <select id="investigatorStatus" required>
+                        <option value="نشط">نشط</option>
+                        <option value="معلق">معلق</option>
+                        <option value="غير نشط">غير نشط</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">حفظ</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('investigatorModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Case Modal -->
+    <div id="caseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="caseModalTitle">إضافة قضية</h2>
+                <button class="close-modal" onclick="closeModal('caseModal')">&times;</button>
+            </div>
+            <form id="caseForm" onsubmit="saveCase(event)">
+                <input type="hidden" id="caseId">
+                <div class="form-group">
+                    <label>رقم القضية</label>
+                    <input type="text" id="caseNumber" required>
+                </div>
+                <div class="form-group">
+                    <label>النوع</label>
+                    <input type="text" id="caseType" required>
+                </div>
+                <div class="form-group">
+                    <label>التاريخ</label>
+                    <input type="date" id="caseDate" required>
+                </div>
+                <div class="form-group">
+                    <label>المحقق المسؤول</label>
+                    <input type="text" id="caseInvestigator" required>
+                </div>
+                <div class="form-group">
+                    <label>الحالة</label>
+                    <select id="caseStatus" required>
+                        <option value="قيد التحقيق">قيد التحقيق</option>
+                        <option value="محلولة">محلولة</option>
+                        <option value="معلقة">معلقة</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">حفظ</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('caseModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Wanted Modal -->
+    <div id="wantedModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="wantedModalTitle">إضافة مطلوب</h2>
+                <button class="close-modal" onclick="closeModal('wantedModal')">&times;</button>
+            </div>
+            <form id="wantedForm" onsubmit="saveWanted(event)">
+                <input type="hidden" id="wantedId">
+                
+                <!-- Image Upload Section -->
+                <div class="form-group">
+                    <label>صورة المطلوب</label>
+                    <div class="image-upload-container">
+                        <div class="image-preview" id="wantedImagePreview">
+                            <div class="placeholder-avatar">👤</div>
+                        </div>
+                        <div class="upload-controls">
+                            <input type="file" id="wantedImage" accept="image/*" onchange="previewWantedImage(event)" style="display: none;">
+                            <button type="button" class="btn-upload" onclick="document.getElementById('wantedImage').click()">
+                                📷 اختر صورة
+                            </button>
+                            <button type="button" class="btn-upload" onclick="toggleUrlInput()">
+                                🔗 رابط صورة
+                            </button>
+                            <button type="button" class="btn-remove-image" onclick="removeWantedImage()" style="display: none;" id="removeImageBtn">
+                                🗑️ إزالة
+                            </button>
+                        </div>
+                        <!-- URL Input (Hidden by default) -->
+                        <div class="url-input-container" id="urlInputContainer" style="display: none;">
+                            <input type="url" id="imageUrlInput" placeholder="https://example.com/image.jpg" class="url-input">
+                            <button type="button" class="btn-load-url" onclick="loadImageFromUrl()">تحميل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الاسم</label>
+                    <input type="text" id="wantedName" required>
+                </div>
+                <div class="form-group">
+                    <label>التهمة</label>
+                    <input type="text" id="wantedCrime" required>
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="wantedDescription" rows="4" placeholder="أدخل وصف تفصيلي للمطلوب (الطول، الوزن، العلامات المميزة، إلخ...)"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>مستوى الخطورة</label>
+                    <select id="wantedDanger" required>
+                        <option value="high">عالي</option>
+                        <option value="medium">متوسط</option>
+                        <option value="low">منخفض</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>آخر ظهور</label>
+                    <input type="text" id="wantedLocation" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">حفظ</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('wantedModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

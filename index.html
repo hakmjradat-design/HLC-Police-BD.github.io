@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSPD - تسجيل الدخول</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="enhanced-bg.css">
+    <link rel="stylesheet" href="seal.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Government Seal Header -->
+    <div class="header-seal">
+        <div class="government-seal">
+            <img src="logo-gov.png" alt="LSPD Seal" class="seal-icon">
+            <div class="seal-text">
+                <span class="seal-text-main">مكتب التحقيقات</span>
+                <span class="seal-text-sub">Investigation Bureau</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="background-grid"></div>
+    <div class="background-lines"></div>
+
+    <div class="login-container">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <img src="logo-gov.png" alt="LSPD Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <h1 class="main-title">LSPD</h1>
+            <p class="subtitle">LOS SANTOS POLICE DEPARTMENT</p>
+            <p class="subtitle-ar">قسم شرطة لوس سانتوس</p>
+        </div>
+
+        <div class="login-box">
+            <h2>تسجيل الدخول</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="userCode">كود المحقق</label>
+                    <input type="text" id="userCode" name="userCode" placeholder="أدخل الكود الخاص بك" required>
+                    <span class="input-icon">🔐</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" required>
+                    <span class="input-icon">🔒</span>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <span>دخول</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+
+                <div class="error-message" id="errorMessage"></div>
+            </form>
+        </div>
+
+        <div class="footer-info">
+            <div class="footer-logo">
+                <svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+                    <polygon points="70,10 105,30 105,70 70,90 35,70 35,30" fill="none" stroke="#666" stroke-width="1.5"
+                        opacity="0.5" />
+                    <g>
+                        <rect x="40" y="35" width="5" height="30" fill="#888" rx="1" />
+                        <rect x="40" y="48" width="12" height="5" fill="#888" rx="1" />
+                        <rect x="47" y="35" width="5" height="30" fill="#888" rx="1" />
+                        <rect x="58" y="35" width="5" height="30" fill="#888" rx="1" />
+                        <rect x="58" y="60" width="12" height="5" fill="#888" rx="1" />
+                        <path d="M 95 48 A 10 10 0 1 1 95 57" fill="none" stroke="#888" stroke-width="5"
+                            stroke-linecap="round" />
+                    </g>
+                    <polygon points="70,20 77,38 63,38" fill="#8B0000" opacity="0.9" />
+                    <rect x="68" y="38" width="4" height="12" fill="#8B0000" opacity="0.9" />
+                </svg>
+                <span>Detective Bureau</span>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                النظام متصل
+            </div>
+            <div class="security-text">🛡️ نظام محمي ومشفر</div>
+        </div>
+
+        <!-- LSPD Footer Seal -->
+        <div class="login-seal">
+            <div class="government-seal">
+                <img src="logo-gov.png" alt="LSPD Seal" class="seal-icon">
+                <div class="seal-text">
+                    <span class="seal-text-main">مكتب التحقيقات</span>
+                    <span class="seal-text-sub">Investigation Bureau</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

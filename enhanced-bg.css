@@ -1,0 +1,68 @@
+/* Enhanced Background Animations */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 70% 60%, rgba(139, 115, 85, 0.12) 0%, transparent 40%);
+    animation: backgroundPulse 15s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes backgroundPulse {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(-5%, -5%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Decorative corner elements */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, transparent 15%),
+        linear-gradient(225deg, transparent 85%, rgba(212, 175, 55, 0.15) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Scan line effect */
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.7), transparent);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    animation: scanLine 8s linear infinite;
+    z-index: -1;
+}
+
+@keyframes scanLine {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(100vh);
+    }
+}

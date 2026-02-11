@@ -1,0 +1,101 @@
+/* Notification Toast System */
+.notification-toast {
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0;
+    min-width: 350px;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    overflow: hidden;
+}
+
+.notification-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+}
+
+.notification-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.notification-message {
+    color: var(--text-light);
+    font-size: 1rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.notification-progress {
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-gold), var(--accent-gold));
+    animation: progressBar 4s linear forwards;
+}
+
+@keyframes progressBar {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
+
+/* Success Notification */
+.notification-toast.success {
+    border-left: 4px solid #4CAF50;
+}
+
+.notification-toast.success .notification-progress {
+    background: linear-gradient(90deg, #4CAF50, #81C784);
+}
+
+/* Error Notification */
+.notification-toast.error {
+    border-left: 4px solid #F44336;
+}
+
+.notification-toast.error .notification-progress {
+    background: linear-gradient(90deg, #F44336, #E57373);
+}
+
+/* Info Notification */
+.notification-toast.info {
+    border-left: 4px solid #2196F3;
+}
+
+.notification-toast.info .notification-progress {
+    background: linear-gradient(90deg, #2196F3, #64B5F6);
+}
+
+/* Warning Notification */
+.notification-toast.warning {
+    border-left: 4px solid #FF9800;
+}
+
+.notification-toast.warning .notification-progress {
+    background: linear-gradient(90deg, #FF9800, #FFB74D);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .notification-toast {
+        min-width: 90%;
+        max-width: 90%;
+    }
+}

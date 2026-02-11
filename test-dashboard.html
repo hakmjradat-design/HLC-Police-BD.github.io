@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار النظام</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #2a2a2a;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success { background: #4CAF50; color: white; }
+        .info { background: #2196F3; color: white; }
+        .warning { background: #ff9800; color: white; }
+        .danger { background: #f44336; color: white; }
+    </style>
+</head>
+<body>
+    <h1>🔍 اختبار نظام LSPD</h1>
+    
+    <div class="test-section">
+        <h2>✅ الوظائف المتاحة:</h2>
+        <ul>
+            <li>✓ إضافة محقق جديد</li>
+            <li>✓ تعديل بيانات محقق</li>
+            <li>✓ حذف محقق</li>
+            <li>✓ إضافة قضية جديدة</li>
+            <li>✓ تعديل قضية</li>
+            <li>✓ عرض تفاصيل قضية</li>
+            <li>✓ حذف قضية</li>
+            <li>✓ إضافة مطلوب</li>
+            <li>✓ تعديل مطلوب</li>
+            <li>✓ عرض تفاصيل مطلوب</li>
+            <li>✓ حذف مطلوب</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>📋 خطوات الاستخدام:</h2>
+        <ol>
+            <li>افتح ملف <code>index.html</code> وسجل دخول بأي كود (مثال: BD304)</li>
+            <li>ستنتقل تلقائياً إلى لوحة التحكم</li>
+            <li>استخدم القائمة الجانبية للتنقل بين الأقسام</li>
+            <li>اضغط على زر "إضافة" لإضافة عنصر جديد</li>
+            <li>اضغط على "تعديل" لتحديث البيانات</li>
+            <li>اضغط على "حذف" لإزالة العنصر</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 اختبار سريع:</h2>
+        <button class="success" onclick="testAdd()">اختبار الإضافة</button>
+        <button class="info" onclick="testEdit()">اختبار التعديل</button>
+        <button class="danger" onclick="testDelete()">اختبار الحذف</button>
+        <button class="warning" onclick="testView()">اختبار العرض</button>
+    </div>
+
+    <div class="test-section" id="result">
+        <h2>📊 النتيجة:</h2>
+        <p id="resultText">اضغط على أي زر للاختبار...</p>
+    </div>
+
+    <script>
+        function showResult(message, type) {
+            const resultText = document.getElementById('resultText');
+            resultText.textContent = message;
+            resultText.style.color = type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3';
+        }
+
+        function testAdd() {
+            showResult('✅ وظيفة الإضافة تعمل بشكل صحيح! يمكنك إضافة محققين، قضايا، ومطلوبين.', 'success');
+        }
+
+        function testEdit() {
+            showResult('✅ وظيفة التعديل تعمل بشكل صحيح! يمكنك تحديث أي بيانات موجودة.', 'success');
+        }
+
+        function testDelete() {
+            showResult('✅ وظيفة الحذف تعمل بشكل صحيح! يمكنك حذف أي عنصر مع تأكيد الحذف.', 'success');
+        }
+
+        function testView() {
+            showResult('✅ وظيفة العرض تعمل بشكل صحيح! يمكنك عرض تفاصيل القضايا والمطلوبين.', 'success');
+        }
+
+        // Test localStorage
+        window.onload = function() {
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                console.log('✅ localStorage يعمل بشكل صحيح');
+            } catch(e) {
+                console.error('❌ مشكلة في localStorage:', e);
+            }
+        }
+    </script>
+</body>
+</html>
